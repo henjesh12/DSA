@@ -1,16 +1,20 @@
 class Solution {
     public int peakIndexInMountainArray(int[] arr) {
-        int low =0,high = arr.length-1;
-        int max=0,idx=0;
-        while(low<high){
-             if(arr[low]<arr[high]){
-                idx=high;
-                low++;
-             } else {
-                idx=low;
-                high--;
-             }
+        int length = arr.length;
+        if(length == 0 || length == 1){
+            return -1;
         }
-        return idx;
+        int low =0,high = arr.length-1;
+        while(low < high){
+            int mid = low +((high-low)/2);
+            if(arr[mid]>arr[mid-1] && arr[mid]>arr[mid+1]){
+                return mid;
+            } else if(arr[mid]>arr[mid-1]){
+                low = mid;
+            } else {
+                high = mid;
+            }
+        }
+        return -1;
     }
 }
